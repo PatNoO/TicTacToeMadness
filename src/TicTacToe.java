@@ -47,7 +47,7 @@ public class TicTacToe {
     public static void placeMark(char[][] board, Player player1, Player player2) {
 
         boolean loop = true;
-
+        int keepCount = 0;
         Player currentPlayer = randomStartPlayer(player1, player2);
 
         System.out.println("Let's play TicTocToe Madness !! ");
@@ -79,8 +79,8 @@ public class TicTacToe {
             }else if (currentPlayer.equals(player2)) {
                 currentPlayer = player1;
             }
-
-            loop = checkWinner(board, player1, player2);
+            keepCount++;
+            loop = checkWinner(board, player1, player2,keepCount);
         }
 
     }
@@ -96,7 +96,7 @@ public class TicTacToe {
 
     }
 
-    public static boolean checkWinner (char[][] board, Player player1, Player player2) {
+    public static boolean checkWinner (char[][] board, Player player1, Player player2, int keepCount) {
 
         if (board[0][0] == 'X' && board[0][1] == 'X' && board[0][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
@@ -139,8 +139,16 @@ public class TicTacToe {
             System.out.println("Winner is : " + player2.getPlayerName());
             return false;
         }
+
+        if (keepCount == 9){
+            System.out.println("No Winner ! It's a tie ...");
+            return false;
+        }
+
         return true;
     }
+
+
     public static Player randomStartPlayer (Player player1, Player player2) {
 
         Random rand = new Random();
