@@ -14,8 +14,7 @@ public class TicTacToe {
 
         CreateBoard.print(board);
         startMeny(player1, player2);
-        System.out.println(player1.getPlayerName());
-        System.out.println(player2.getPlayerName());
+        placeMark(board, player1, player2);
 
 
     }
@@ -50,6 +49,46 @@ public class TicTacToe {
         } else {
             board[row][col] = mark;
             return true;
+        }
+
+    }
+
+    public static void placeMark(char[][] board, Player player1, Player player2) {
+
+        boolean loop = true;
+
+        Player currentPlayer = randomStartPlayer(player1, player2);
+
+        System.out.println("Let's play TicTocToe Madness !! ");
+        char mark = ' ';
+
+        while (loop) {
+            CreateBoard.print(board);
+            System.out.println(currentPlayer.getPlayerName() + " Choose a number between 1-9");
+            if (currentPlayer.equals(player1)) {
+                mark = 'X';
+            } else if (currentPlayer.equals(player2)) {
+                mark = 'O';
+            }
+            int chosenPosition = InputHandler.getInt();
+            int row = (chosenPosition - 1 ) / 3;
+            int col = (chosenPosition - 1 ) % 3;
+
+            if (chosenPosition < 1 || chosenPosition > 9) {
+                System.out.println("Hey !! I Told you a number between 1 and 9..");
+                continue;
+            }
+            if (!checkPlaceMark(board, row, col, mark)) {
+                continue;
+            }
+
+            // byter plats på spelarna så det blir varannan gång
+            if (currentPlayer.equals(player1)) {
+                currentPlayer = player2;
+            }else if (currentPlayer.equals(player2)) {
+                currentPlayer = player1;
+            }
+
         }
 
     }
