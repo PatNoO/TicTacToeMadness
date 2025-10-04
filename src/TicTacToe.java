@@ -42,16 +42,7 @@ public class TicTacToe {
         }
     }
 
-    public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
-        if (board[row][col] == 'X' || board[row][col] == 'O') {
-            System.out.println("Rutan är upptagen. Försök igen.");
-            return false;
-        } else {
-            board[row][col] = mark;
-            return true;
-        }
 
-    }
 
     public static void placeMark(char[][] board, Player player1, Player player2) {
 
@@ -89,10 +80,67 @@ public class TicTacToe {
                 currentPlayer = player1;
             }
 
+            loop = checkWinner(board, player1, player2);
         }
 
     }
 
+    public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
+        if (board[row][col] == 'X' || board[row][col] == 'O') {
+            System.out.println("Rutan är upptagen. Försök igen.");
+            return false;
+        } else {
+            board[row][col] = mark;
+            return true;
+        }
+
+    }
+
+    public static boolean checkWinner (char[][] board, Player player1, Player player2) {
+
+        if (board[0][0] == 'X' && board[0][1] == 'X' && board[0][2] == 'X') {
+            System.out.println("Winner is : " + player1.getPlayerName());
+            return false;
+
+        } else if (board[1][0] == 'X' && board[1][1] == 'X' && board[1][2] == 'X') {
+            System.out.println("Winner is : " + player1.getPlayerName());
+            return false;
+
+        }else if (board[2][0] == 'X' && board[2][1] == 'X' && board[2][2] == 'X'){
+            System.out.println("Winner is : " + player1.getPlayerName());
+            return false;
+
+        } else if (board[0][0] == 'X' && board[1][1] == 'X' && board[2][2] == 'X') {
+            System.out.println("Winner is : " + player1.getPlayerName());
+            return false;
+
+        } else if (board[2][0] == 'X' && board[1][1] == 'X' && board[0][2] == 'X') {
+            System.out.println("Winner is : " + player1.getPlayerName());
+            return false;
+        }
+        if (board[0][0] == 'O' && board[0][1] == 'O' && board[0][2] == 'O'){
+            System.out.println("Winner is : " + player2.getPlayerName());
+            return false;
+
+        } else if (board[1][0] == 'O' && board[1][1] == 'O' && board[1][2] == 'O') {
+            System.out.println("Winner is : " + player2.getPlayerName());
+            return false;
+
+        }else if (board[2][0] == 'O' && board[2][1] == 'O' && board[2][2] == 'O'){
+            System.out.println("Winner is : " + player2.getPlayerName());
+            return false;
+
+        }else if (board[0][0] == 'O' && board[1][1] == 'O' && board[2][2] == 'O') {
+
+            System.out.println("Winner is : " + player2.getPlayerName());
+            return false;
+
+        } else if (board[2][0] == 'O' && board[1][1] == 'O' && board[0][2] == 'O') {
+            System.out.println("Winner is : " + player2.getPlayerName());
+            return false;
+        }
+        return true;
+    }
     public static Player randomStartPlayer (Player player1, Player player2) {
 
         Random rand = new Random();
