@@ -43,6 +43,17 @@ public class TicTacToe {
         }
     }
 
+    public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
+        if (board[row][col] == 'X' || board[row][col] == 'O') {
+            System.out.println("Rutan är upptagen. Försök igen.");
+            return false;
+        } else {
+            board[row][col] = mark;
+            return true;
+        }
+
+    }
+
     public static Player randomStartPlayer (Player player1, Player player2) {
 
         Random rand = new Random();
