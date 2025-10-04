@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class TicTacToe {
@@ -41,4 +42,25 @@ public class TicTacToe {
             default:System.out.println("Invalid choice");
         }
     }
+
+    public static Player randomStartPlayer (Player player1, Player player2) {
+
+        Random rand = new Random();
+
+        Player currentPlayer;
+        Player otherPlayer;
+
+        // om random är true så börjar player 1
+        if(rand.nextBoolean()){
+            currentPlayer = player1;
+            otherPlayer = player2;
+            //om random är false börjar player 2
+        } else {
+            currentPlayer = player2;
+            otherPlayer = player1;
+        }
+
+        return currentPlayer;
+    }
+
 }
