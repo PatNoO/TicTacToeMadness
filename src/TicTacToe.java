@@ -11,9 +11,9 @@ public class TicTacToe {
     public void playGame() {
 
         while(true){
-            Player player1 = new Player("");
-            Player player2 = new Player("");
-            Player upc = new Upc("");
+            Player player1 = new Player("",0);
+            Player player2 = new Player("",0);
+            Player upc = new Upc("",0);
 
             System.out.println("Welcome to TicTacToe Madness");
             System.out.println("Press 1 : to play against computer");
@@ -91,13 +91,17 @@ public class TicTacToe {
             }else if (currentPlayer.equals(player2)) {
                 currentPlayer = player1;
             }
+
             keepCount++;
             boolean newGame = checkWinner(board, player1, player2,keepCount);
             if (newGame) {
                 board = CreateBoard.creatingBoard();
                 System.out.println("New Game, Good Luck!");
                 keepCount = 0;
+                System.out.println("Player X : " + player1.getPlayerName() + " Wins :" + player1.getPoints());
+                System.out.println("Player O : " + player2.getPlayerName() + " Wins :" + player2.getPoints());
             }
+
         }
 
     }
@@ -117,51 +121,62 @@ public class TicTacToe {
 
         if (board[0][0] == 'X' && board[0][1] == 'X' && board[0][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
+            player1.setPoints(player1.getPoints() + 1);
             return true;
 
         } else if (board[1][0] == 'X' && board[1][1] == 'X' && board[1][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
+            player1.setPoints(player1.getPoints() + 1);
             return true;
 
         }else if (board[2][0] == 'X' && board[2][1] == 'X' && board[2][2] == 'X'){
             System.out.println("Winner is : " + player1.getPlayerName());
+            player1.setPoints(player1.getPoints() + 1);
             return true;
 
         } else if (board[0][0] == 'X' && board[1][1] == 'X' && board[2][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
+            player1.setPoints(player1.getPoints() + 1);
             return true;
 
         } else if (board[2][0] == 'X' && board[1][1] == 'X' && board[0][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
+            player1.setPoints(player1.getPoints() + 1);
             return true;
 
         } else if (board[0][1] == 'X' && board[1][1] == 'X' && board[2][1] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
+            player1.setPoints(player1.getPoints() + 1);
             return true;
         }
         if (board[0][0] == 'O' && board[0][1] == 'O' && board[0][2] == 'O'){
             System.out.println("Winner is : " + player2.getPlayerName());
+            player2.setPoints(player2.getPoints() + 1);
             return true;
 
         } else if (board[1][0] == 'O' && board[1][1] == 'O' && board[1][2] == 'O') {
             System.out.println("Winner is : " + player2.getPlayerName());
+            player2.setPoints(player2.getPoints() + 1);
             return true;
 
         }else if (board[2][0] == 'O' && board[2][1] == 'O' && board[2][2] == 'O'){
             System.out.println("Winner is : " + player2.getPlayerName());
+            player2.setPoints(player2.getPoints() + 1);
             return true;
 
         }else if (board[0][0] == 'O' && board[1][1] == 'O' && board[2][2] == 'O') {
-
             System.out.println("Winner is : " + player2.getPlayerName());
+            player2.setPoints(player2.getPoints() + 1);
             return true;
 
         } else if (board[2][0] == 'O' && board[1][1] == 'O' && board[0][2] == 'O') {
             System.out.println("Winner is : " + player2.getPlayerName());
+            player2.setPoints(player2.getPoints() + 1);
             return true;
 
         }else if (board[0][1] == 'O' && board[1][1] == 'O' && board[2][1] == 'O') {
-            System.out.println("Winner is : " + player1.getPlayerName());
+            System.out.println("Winner is : " + player2.getPlayerName());
+            player2.setPoints(player2.getPoints() + 1);
             return true;
         }
 
