@@ -4,58 +4,56 @@ import java.util.Scanner;
 public class TicTacToe {
 
     public void Game(){
-        playGame(CreateBoard.creatingBoard());
+        playGame();
     }
 
 
-    public void playGame(char [][] board) {
+    public void playGame() {
         Player player1 = new Player("");
         Player player2 = new Player("");
 
-        CreateBoard.print(board);
-        startMeny(player1, player2);
-        placeMark(board, player1, player2);
+        while(true){
+            System.out.println("Welcome to TicTacToe Madness");
+            System.out.println("Press 1 : to play against computer");
+            System.out.println("Press 2 : to play 1 vs 1 ");
+            System.out.println("Press 3 : to exit the game");
+            int userChoice = InputHandler.getInt();
 
 
-    }
-
-    public void startMeny(Player player1, Player player2){
-        System.out.println("Welcome to TicTacToe Madness");
-        System.out.println("Press 1 : to play against computer");
-        System.out.println("Press 2 : to play 1 vs 1 ");
-        int userChoice = InputHandler.getInt();
-
-
-        switch (userChoice) {
-            case 1:System.out.println("Enter name for player X");
-                player1.setPlayerName(InputHandler.getString());
-                player2.setPlayerName(player1.getPlayerName() + " EvilTwin");
-                break;
-            case 2:System.out.println("Enter your player names");
-                System.out.println("Player X ");
-                player1.setPlayerName(InputHandler.getString());
-                System.out.println("Player O ");
-                player2.setPlayerName(InputHandler.getString());
-                break;
-
-            default:System.out.println("Invalid choice");
+            switch (userChoice) {
+                case 1:System.out.println("Enter name for player X");
+                    player1.setPlayerName(InputHandler.getString());
+                    player2.setPlayerName(player1.getPlayerName() + " EvilTwin");
+                    break;
+                case 2:System.out.println("Enter your player names");
+                    System.out.println("Player X ");
+                    player1.setPlayerName(InputHandler.getString());
+                    System.out.println("Player O ");
+                    player2.setPlayerName(InputHandler.getString());
+                    break;
+                case 3:
+                    return;
+                default:System.out.println("Invalid choice");
+            }
+            
+            placeMark(player1,player2);
         }
+
     }
 
+    public static void placeMark( Player player1, Player player2) {
 
-
-    public static void placeMark(char[][] board, Player player1, Player player2) {
-
-        boolean loop = true;
         int keepCount = 0;
+        char [][] board = CreateBoard.creatingBoard();
         Player currentPlayer = randomStartPlayer(player1, player2);
 
         System.out.println("Let's play TicTocToe Madness !! ");
         char mark = ' ';
 
-        while (loop) {
+        while (true) {
             CreateBoard.print(board);
             System.out.println(currentPlayer.getPlayerName() + " Choose a number between 1-9");
+            System.out.println(currentPlayer.getPlayerName() + " Type in 10 if you want to return to the home meny");
             if (currentPlayer.equals(player1)) {
                 mark = 'X';
             } else if (currentPlayer.equals(player2)) {
@@ -65,7 +63,9 @@ public class TicTacToe {
             int row = (chosenPosition - 1 ) / 3;
             int col = (chosenPosition - 1 ) % 3;
 
-            if (chosenPosition < 1 || chosenPosition > 9) {
+            if (chosenPosition == 10) {
+                return;
+            }else if (chosenPosition < 1 || chosenPosition > 9) {
                 System.out.println("Hey !! I Told you a number between 1 and 9..");
                 continue;
             }
@@ -80,7 +80,11 @@ public class TicTacToe {
                 currentPlayer = player1;
             }
             keepCount++;
-            loop = checkWinner(board, player1, player2,keepCount);
+            boolean newGame = checkWinner(board, player1, player2,keepCount);
+            if (newGame) {
+                board = CreateBoard.creatingBoard();
+                System.out.println("New Game, Good Luck!");
+            }
         }
 
     }
@@ -100,52 +104,52 @@ public class TicTacToe {
 
         if (board[0][0] == 'X' && board[0][1] == 'X' && board[0][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
-            return false;
+            return true;
 
         } else if (board[1][0] == 'X' && board[1][1] == 'X' && board[1][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
-            return false;
+            return true;
 
         }else if (board[2][0] == 'X' && board[2][1] == 'X' && board[2][2] == 'X'){
             System.out.println("Winner is : " + player1.getPlayerName());
-            return false;
+            return true;
 
         } else if (board[0][0] == 'X' && board[1][1] == 'X' && board[2][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
-            return false;
+            return true;
 
         } else if (board[2][0] == 'X' && board[1][1] == 'X' && board[0][2] == 'X') {
             System.out.println("Winner is : " + player1.getPlayerName());
-            return false;
+            return true;
         }
         if (board[0][0] == 'O' && board[0][1] == 'O' && board[0][2] == 'O'){
             System.out.println("Winner is : " + player2.getPlayerName());
-            return false;
+            return true;
 
         } else if (board[1][0] == 'O' && board[1][1] == 'O' && board[1][2] == 'O') {
             System.out.println("Winner is : " + player2.getPlayerName());
-            return false;
+            return true;
 
         }else if (board[2][0] == 'O' && board[2][1] == 'O' && board[2][2] == 'O'){
             System.out.println("Winner is : " + player2.getPlayerName());
-            return false;
+            return true;
 
         }else if (board[0][0] == 'O' && board[1][1] == 'O' && board[2][2] == 'O') {
 
             System.out.println("Winner is : " + player2.getPlayerName());
-            return false;
+            return true;
 
         } else if (board[2][0] == 'O' && board[1][1] == 'O' && board[0][2] == 'O') {
             System.out.println("Winner is : " + player2.getPlayerName());
-            return false;
+            return true;
         }
 
         if (keepCount == 9){
             System.out.println("No Winner ! It's a tie ...");
-            return false;
+            return true;
         }
 
-        return true;
+        return false;
     }
 
 
