@@ -119,73 +119,23 @@ public class TicTacToe {
 
     public static boolean checkWinner (char[][] board, Player playerX, Player playerO, int keepCount) {
 
-        if (board[0][0] == 'X' && board[0][1] == 'X' && board[0][2] == 'X') {
-            System.out.println("Winner is : " + playerX.getPlayerName());
-            playerX.setPoints(playerX.getPoints() + 1);
-            return true;
+        char [][] winnerBoard = CreateBoard.creatingWinBoard(board);
 
-        } else if (board[1][0] == 'X' && board[1][1] == 'X' && board[1][2] == 'X') {
-            System.out.println("Winner is : " + playerX.getPlayerName());
-            playerX.setPoints(playerX.getPoints() + 1);
-            return true;
-
-        }else if (board[2][0] == 'X' && board[2][1] == 'X' && board[2][2] == 'X'){
-            System.out.println("Winner is : " + playerX.getPlayerName());
-            playerX.setPoints(playerX.getPoints() + 1);
-            return true;
-
-        } else if (board[0][0] == 'X' && board[1][1] == 'X' && board[2][2] == 'X') {
-            System.out.println("Winner is : " + playerX.getPlayerName());
-            playerX.setPoints(playerX.getPoints() + 1);
-            return true;
-
-        } else if (board[2][0] == 'X' && board[1][1] == 'X' && board[0][2] == 'X') {
-            System.out.println("Winner is : " + playerX.getPlayerName());
-            playerX.setPoints(playerX.getPoints() + 1);
-            return true;
-
-        } else if (board[0][1] == 'X' && board[1][1] == 'X' && board[2][1] == 'X') {
-            System.out.println("Winner is : " + playerX.getPlayerName());
-            playerX.setPoints(playerX.getPoints() + 1);
-            return true;
+        for (char [] combos : winnerBoard) {
+            if (combos[0] == 'X' && combos[1] == 'X' && combos[2] == 'X') {
+                announceWinner(playerX);
+                return true;
+            } else if (combos[0] == 'O' && combos[1] == 'O' && combos[2] == 'O') {
+                announceWinner(playerO);
+                return true;
+            }
         }
-        if (board[0][0] == 'O' && board[0][1] == 'O' && board[0][2] == 'O'){
-            System.out.println("Winner is : " + playerO.getPlayerName());
-            playerO.setPoints(playerO.getPoints() + 1);
-            return true;
-
-        } else if (board[1][0] == 'O' && board[1][1] == 'O' && board[1][2] == 'O') {
-            System.out.println("Winner is : " + playerO.getPlayerName());
-            playerO.setPoints(playerO.getPoints() + 1);
-            return true;
-
-        }else if (board[2][0] == 'O' && board[2][1] == 'O' && board[2][2] == 'O'){
-            System.out.println("Winner is : " + playerO.getPlayerName());
-            playerO.setPoints(playerO.getPoints() + 1);
-            return true;
-
-        }else if (board[0][0] == 'O' && board[1][1] == 'O' && board[2][2] == 'O') {
-            System.out.println("Winner is : " + playerO.getPlayerName());
-            playerO.setPoints(playerO.getPoints() + 1);
-            return true;
-
-        } else if (board[2][0] == 'O' && board[1][1] == 'O' && board[0][2] == 'O') {
-            System.out.println("Winner is : " + playerO.getPlayerName());
-            playerO.setPoints(playerO.getPoints() + 1);
-            return true;
-
-        }else if (board[0][1] == 'O' && board[1][1] == 'O' && board[2][1] == 'O') {
-            System.out.println("Winner is : " + playerO.getPlayerName());
-            playerO.setPoints(playerO.getPoints() + 1);
-            return true;
-        }
-
-        if (keepCount == 9){
-            System.out.println("No Winner ! It's a tie ...");
-            return true;
-        }
-
         return false;
+    }
+
+    public static void announceWinner (Player player){
+        System.out.println("Winner is " + player.getPlayerName());
+        player.setPoints(player.getPoints() + 1);
     }
 
 
