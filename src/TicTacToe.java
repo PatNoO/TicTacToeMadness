@@ -36,7 +36,7 @@ public class TicTacToe {
                     // Assign the cpu player object to playerO
                     cpu = playerO;
                     break;
-                // Two-player mode: ask for both player names
+                // Two-player mode: ask for both players names
                 case 2:System.out.println("Enter your player names");
                     System.out.println("Player X ");
                     playerX.setPlayerName(InputHandler.getString());
@@ -62,7 +62,7 @@ public class TicTacToe {
         // creates an int keep count to se if it is a tie or not
         int keepCount = 0;
         // Creates a new board
-        char [][] board = CreateBoard.creatingBoard();
+        char[][] board = CreateBoard.creatingBoard();
         // choose a random player to start
         Player currentPlayer = randomStartPlayer(playerX, playerO);
 
@@ -78,49 +78,38 @@ public class TicTacToe {
 
             // Sets the char mark to eiter x or o it depends on which player
             if (currentPlayer.equals(playerX)) {
-                mark = 'X';
+                mark = 'X' ;
             } else if (currentPlayer.equals(playerO)) {
-                mark = 'O';
+                mark = 'O' ;
             }
 
-            int chosenPosition ;
+            int chosenPosition;
 
             // Checks if player is a cpu or not
             if (currentPlayer == cpu) {
                 chosenPosition = Cpu.cpuRandomChoice();
-            }else {
+            } else {
                 chosenPosition = InputHandler.getInt();
             }
-
-            // Convert the chosen position (1–9) to a row index (0–2) on the 3x3 board
-            int row = (chosenPosition - 1 ) / 3;
-            // Convert the chosen position (1–9) to a column index (0–2) on the 3x3 board
-            int col = (chosenPosition - 1 ) % 3;
-
             // If the player enters the number 10 it will stop the current game reset and return to the home meny
             if (chosenPosition == 10) {
                 return;
-                // If the player enters a number outside 1-9 (and not 10), show a warning message,
-                // then use 'continue' to skip the rest of the loop and prompt the player again.
-            }else if (chosenPosition < 1 || chosenPosition > 9) {
-                System.out.println("Wrong choice, try a number between 1 and 9 next time");
-                continue;
             }
-            // If the chosen position is already taken, skip the rest of the loop and let the player choose again.
-            if (!checkPlaceMark(board, row, col, mark)) {
+            // If it returns false it will skip the rest of the loop and then go back to the beginning of the loop
+            if (!handleChosenPosition(board, chosenPosition, mark)) {
                 continue;
             }
 
             // switch places with the players
             if (currentPlayer.equals(playerX)) {
                 currentPlayer = playerO;
-            }else if (currentPlayer.equals(playerO)) {
+            } else if (currentPlayer.equals(playerO)) {
                 currentPlayer = playerX;
             }
 
             keepCount++;
             // creates a boolean new game and calles on the method checkWinner
-            boolean newGame = checkWinner(board, playerX, playerO,keepCount);
+            boolean newGame = checkWinner(board, playerX, playerO, keepCount);
             // If the checkWinner method returns true it will start a new game
             if (newGame) {
                 CreateBoard.print(board);
@@ -137,8 +126,27 @@ public class TicTacToe {
         }
 
     }
+    /// Checks if the input from player is correct so the game can continue or not
+    public static boolean handleChosenPosition(char [][] board, int chosenPosition, char mark ){
+        // Convert the chosen position (1–9) to a row index (0–2) on the 3x3 board
+        int row = (chosenPosition - 1 ) / 3;
+        // Convert the chosen position (1–9) to a column index (0–2) on the 3x3 board
+        int col = (chosenPosition - 1 ) % 3;
 
-    /// Checks so that the selected box is not occupied or not
+        // If the player enters a number outside 1-9 (and not 10), show a warning message and return false
+        if (chosenPosition < 1 || chosenPosition > 9) {
+            System.out.println("Wrong choice, try a number between 1 and 9 next time");
+            return false;
+        }
+        // If the chosen position is already taken and it returns false
+        if (!checkPlaceMark(board, row, col, mark)) {
+            return false;
+        }
+        //Returns true and the game will continue
+        return true;
+    }
+
+    /// Checks if the selected box is occupied or not
     public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
         // Check if the selected box is already occupied by an X or O
         if (board[row][col] == 'X' || board[row][col] == 'O') {
