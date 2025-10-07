@@ -67,7 +67,7 @@ public class TicTacToe {
         Player currentPlayer = randomStartPlayer(playerX, playerO);
 
         System.out.println("Let's play TicTocToe Madness !! ");
-
+        int chosenPosition;
         char mark = 0;
 
         // This loop will continue as lon as the player doesn't typ in the number 10 then they will return to the home meny
@@ -82,9 +82,6 @@ public class TicTacToe {
             } else if (currentPlayer.equals(playerO)) {
                 mark = 'O' ;
             }
-
-            int chosenPosition;
-
             // Checks if player is a cpu or not
             if (currentPlayer == cpu) {
                 chosenPosition = Cpu.cpuRandomChoice();
@@ -99,31 +96,30 @@ public class TicTacToe {
             if (!handleChosenPosition(board, chosenPosition, mark)) {
                 continue;
             }
-
             // switch places with the players
             if (currentPlayer.equals(playerX)) {
                 currentPlayer = playerO;
             } else if (currentPlayer.equals(playerO)) {
                 currentPlayer = playerX;
             }
-
             keepCount++;
-            // creates a boolean new game and calles on the method checkWinner
-            boolean newGame = checkWinner(board, playerX, playerO, keepCount);
-            // If the checkWinner method returns true it will start a new game
-            if (newGame) {
-                CreateBoard.print(board);
-                System.out.println("New Game, Good Luck!");
-                System.out.println(" ");
+            // If the checkWinner method returns true it will start a new game, create a new clean board and set keepCount to 0
+            if (checkWinner(board, playerX, playerO, keepCount) && keepCount <= 9) {
+                newGame(board, playerX, playerO, keepCount);
                 keepCount = 0;
-                // Announces how many wins each player has
-                System.out.println("Player X : " + playerX.getPlayerName() + " Wins :" + playerX.getPoints());
-                System.out.println("Player O : " + playerO.getPlayerName() + " Wins :" + playerO.getPoints());
-                // Creates a new play board and keep count is set at 0
                 board = CreateBoard.creatingBoard();
             }
-
         }
+
+    }
+
+    public static void newGame(char[][] board, Player playerX, Player playerO, int keepCount) {
+        CreateBoard.print(board);
+        System.out.println("New Game, Good Luck!");
+        System.out.println(" ");
+        // Announces how many wins each player has
+        System.out.println("Player X : " + playerX.getPlayerName() + " Wins :" + playerX.getPoints());
+        System.out.println("Player O : " + playerO.getPlayerName() + " Wins :" + playerO.getPoints());
 
     }
     /// Checks if the input from player is correct so the game can continue or not
