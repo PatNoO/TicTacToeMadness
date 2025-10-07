@@ -1,5 +1,4 @@
 import java.util.Random;
-import java.util.Scanner;
 
 public class TicTacToe {
 
@@ -48,7 +47,7 @@ public class TicTacToe {
     /// Lets the player place its mark on the board
     public static void placeMark( Player playerX, Player playerO, Player upc) {
 
-        // creates a int keep count to se if it is a tie or not
+        // creates an int keep count to se if it is a tie or not
         int keepCount = 0;
         // Creates a new board
         char [][] board = CreateBoard.creatingBoard();
@@ -105,7 +104,7 @@ public class TicTacToe {
             }
 
             keepCount++;
-            // creates a boolean newgame and calles on the method checkWinner
+            // creates a boolean new game and calles on the method checkWinner
             boolean newGame = checkWinner(board, playerX, playerO,keepCount);
             // if the checkWinner method returns true it will start a new game and create a new play board and keep count is set at 0
             // it also announces how many wins each player has
@@ -151,6 +150,12 @@ public class TicTacToe {
                 announceWinner(playerO);
                 return true;
             }
+
+            if (keepCount == 9) {
+                System.out.println("No Winner! It's a tie...");
+                return true;
+            }
+
         }
         // If no winning combination was found, return false
         return false;
