@@ -1,19 +1,19 @@
 public class Player {
 
-    private String player1Name;
+    private String playerName;
     private int points;
 
     public Player(String playerName, int points) {
-        this.player1Name = playerName;
+        this.playerName = playerName;
         this.points = points;
 
     }
 
     public String getPlayerName() {
-        return player1Name;
+        return playerName;
     }
     public void setPlayerName(String player1Name) {
-        this.player1Name = player1Name;
+        this.playerName = player1Name;
 
     }
     public int getPoints() {
