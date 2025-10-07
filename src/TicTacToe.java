@@ -18,6 +18,7 @@ public class TicTacToe {
             Player cpu = new Cpu("",0);
 
             // Display main menu options
+            System.out.println(" ");
             System.out.println("Welcome to TicTacToe Madness");
             System.out.println("Press 1 : to play against computer");
             System.out.println("Press 2 : to play 1 vs 1 ");
@@ -66,13 +67,14 @@ public class TicTacToe {
         Player currentPlayer = randomStartPlayer(playerX, playerO);
 
         System.out.println("Let's play TicTocToe Madness !! ");
+
         char mark = 0;
 
         // This loop will continue as lon as the player doesn't typ in the number 10 then they will return to the home meny
         while (true) {
             CreateBoard.print(board);
-            System.out.println(currentPlayer.getPlayerName() + " Choose a number between 1-9");
-            System.out.println(currentPlayer.getPlayerName() + " Type in 10 if you want to return to the home meny");
+            System.out.println(currentPlayer.getPlayerName() + " Choose a number between 1 and 9");
+            System.out.println("Enter 10 to return to the home meny");
 
             // Sets the char mark to eiter x or o it depends on which player
             if (currentPlayer.equals(playerX)) {
@@ -101,7 +103,7 @@ public class TicTacToe {
                 // If the player enters a number outside 1-9 (and not 10), show a warning message,
                 // then use 'continue' to skip the rest of the loop and prompt the player again.
             }else if (chosenPosition < 1 || chosenPosition > 9) {
-                System.out.println("Hey !! I Told you a number between 1 and 9..");
+                System.out.println("Wrong choice, try a number between 1 and 9 next time");
                 continue;
             }
             // If the chosen position is already taken, skip the rest of the loop and let the player choose again.
@@ -119,14 +121,17 @@ public class TicTacToe {
             keepCount++;
             // creates a boolean new game and calles on the method checkWinner
             boolean newGame = checkWinner(board, playerX, playerO,keepCount);
-            // if the checkWinner method returns true it will start a new game and create a new play board and keep count is set at 0
-            // it also announces how many wins each player has
+            // If the checkWinner method returns true it will start a new game
             if (newGame) {
-                board = CreateBoard.creatingBoard();
+                CreateBoard.print(board);
                 System.out.println("New Game, Good Luck!");
+                System.out.println(" ");
                 keepCount = 0;
+                // Announces how many wins each player has
                 System.out.println("Player X : " + playerX.getPlayerName() + " Wins :" + playerX.getPoints());
                 System.out.println("Player O : " + playerO.getPlayerName() + " Wins :" + playerO.getPoints());
+                // Creates a new play board and keep count is set at 0
+                board = CreateBoard.creatingBoard();
             }
 
         }
@@ -137,7 +142,7 @@ public class TicTacToe {
     public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
         // Check if the selected box is already occupied by an X or O
         if (board[row][col] == 'X' || board[row][col] == 'O') {
-            System.out.println("This box is already taken look at the board.. Maybe look at the bord first dumbass ");
+            System.out.println("This box is already occupied, try again");
             return false;
             // Place the player's mark (X or O) in the selected box
         } else {
@@ -175,7 +180,7 @@ public class TicTacToe {
     }
     /// Announces the winner and adds a point to the winner
     public static void announceWinner (Player player){
-        System.out.println("Winner is " + player.getPlayerName());
+        System.out.println("Winner is " + player.getPlayerName() + "!");
         player.setPoints(player.getPoints() + 1);
     }
 
