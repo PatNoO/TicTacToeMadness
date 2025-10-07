@@ -4,6 +4,7 @@ public class InputHandler {
 
     private static Scanner sc = new Scanner(System.in);
 
+    /// takes inputs in and String and control the input from the player
     public static String getString(){
 
         while (!sc.hasNextLine()){
@@ -13,6 +14,7 @@ public class InputHandler {
         return sc.nextLine();
     }
 
+    /// takes inputs in an int and control the input from the player
     public static int getInt (){
 
         while (!sc.hasNextInt()){

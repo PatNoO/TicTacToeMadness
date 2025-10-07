@@ -1,5 +1,6 @@
 public class CreateBoard {
 
+    /// Creating the original play board
     public static char [] [] creatingBoard(){
         return new char[][]{
 
@@ -9,6 +10,7 @@ public class CreateBoard {
         };
     }
 
+    /// Creates the win board so we can check who wins
     public static char [] [] creatingWinBoard(char [][] board){
         return new char[][]{
                 //Rows in the board
@@ -25,6 +27,7 @@ public class CreateBoard {
         };
     }
 
+    /// prints out the board for the player
     public static void print  (char[][] board){
         System.out.println();
         for (int i = 0; i < board.length; i++) {
