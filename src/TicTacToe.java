@@ -6,46 +6,57 @@ public class TicTacToe {
         playGame();
     }
 
-
+    /// Starts the game with a meny options and then handel Player och Players input and after that starts the real game
     public void playGame() {
 
+        // Infinite loop for the main game and menu – runs until the player chooses to exit
         while(true){
+            // Create new Player objects with default names and 0 points
+            // Create a computer player
             Player playerX = new Player("",0);
             Player playerO = new Player("",0);
-            Player upc = new Upc("",0);
+            Player cpu = new Cpu("",0);
 
+            // Display main menu options
             System.out.println("Welcome to TicTacToe Madness");
             System.out.println("Press 1 : to play against computer");
             System.out.println("Press 2 : to play 1 vs 1 ");
             System.out.println("Press 3 : to exit the game");
+            // Get the user's menu selection
             int userChoice = InputHandler.getInt();
 
 
             switch (userChoice) {
+                // Single player mode: ask for player name
                 case 1:System.out.println("Enter name for player X");
                     playerX.setPlayerName(InputHandler.getString());
+                    // Set cpu's name
                     playerO.setPlayerName(playerX.getPlayerName() + " EvilTwin");
-                    upc = playerO;
+                    // Assign the cpu player object to playerO
+                    cpu = playerO;
                     break;
+                // Two-player mode: ask for both player names
                 case 2:System.out.println("Enter your player names");
                     System.out.println("Player X ");
                     playerX.setPlayerName(InputHandler.getString());
                     System.out.println("Player O ");
                     playerO.setPlayerName(InputHandler.getString());
                     break;
+                // Exit the game
                 case 3:
                     return;
+                // Handle invalid menu input
                 default:System.out.println("Invalid choice");
             }
-
-            placeMark(playerX,playerO,upc);
+            // Start the game using the configured players
+            placeMark(playerX,playerO,cpu);
         }
 
     }
 
 
     /// Lets the player place its mark on the board
-    public static void placeMark( Player playerX, Player playerO, Player upc) {
+    public static void placeMark( Player playerX, Player playerO, Player cpu) {
 
         // creates an int keep count to se if it is a tie or not
         int keepCount = 0;
@@ -73,13 +84,15 @@ public class TicTacToe {
             int chosenPosition ;
 
             // Checks if player is a cpu or not
-            if (currentPlayer == upc) {
-                chosenPosition = Upc.upcRandomChoice();
+            if (currentPlayer == cpu) {
+                chosenPosition = Cpu.cpuRandomChoice();
             }else {
                 chosenPosition = InputHandler.getInt();
             }
 
+            // Convert the chosen position (1–9) to a row index (0–2) on the 3x3 board
             int row = (chosenPosition - 1 ) / 3;
+            // Convert the chosen position (1–9) to a column index (0–2) on the 3x3 board
             int col = (chosenPosition - 1 ) % 3;
 
             // If the player enters the number 10 it will stop the current game reset and return to the home meny
