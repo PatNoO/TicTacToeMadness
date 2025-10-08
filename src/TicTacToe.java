@@ -126,18 +126,6 @@ public class TicTacToe {
         return chosenPosition;
     }
 
-    /// Starts a new game without returning to the home meny
-    public static void newGame(char[][] board, Player playerX, Player playerO, int keepCount) {
-        CreateBoard.print(board);
-        // Announces how many wins each player has
-        System.out.println("Player X : " + playerX.getPlayerName() + " Total wins :" + playerX.getPoints());
-        System.out.println("Player O : " + playerO.getPlayerName() + " Total wins :" + playerO.getPoints());
-        System.out.println(" ");
-        System.out.println("New Game, Good Luck!");
-
-
-    }
-
     /// Checks if the input from player is correct so the game can continue or not
     public static boolean handleChosenPosition(char[][] board, int chosenPosition, char mark) {
         // Convert the chosen position (1–9) to a row index (0–2) on the 3x3 board
@@ -193,6 +181,18 @@ public class TicTacToe {
         }
         // If no winning combination was found, return false
         return false;
+    }
+
+    /// Starts a new game without returning to the home meny
+    public static void newGame(char[][] board, Player playerX, Player playerO, int keepCount) {
+        CreateBoard.print(board);
+        // Announces how many wins each player has
+        System.out.println("Player X : " + playerX.getPlayerName() + " Total wins :" + playerX.getPoints());
+        System.out.println("Player O : " + playerO.getPlayerName() + " Total wins :" + playerO.getPoints());
+        System.out.println(" ");
+        System.out.println("New Game, Good Luck!");
+
+
     }
 
     /// Announces the winner and adds a point to the winner
