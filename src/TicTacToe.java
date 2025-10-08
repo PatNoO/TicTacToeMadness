@@ -3,11 +3,11 @@ import java.util.Random;
 public class TicTacToe {
 
     public static void Game(){
-        playGame();
+        homeMeny();
     }
 
     /// Starts the game with a meny options and then handel Player och Players input and after that starts the real game
-    public static void playGame() {
+    public static void homeMeny() {
         // Infinite loop for the main game and menu – runs until the player chooses to exit
         while(true){
             // Create new Player objects with default names and 0 points
@@ -48,12 +48,12 @@ public class TicTacToe {
                 default:System.out.println("Invalid choice");
             }
             // Start the game using the configured players
-            placeMark(playerX,playerO,cpu);
+            playGame(playerX,playerO,cpu);
         }
     }
 
     /// Lets the player place its mark on the board
-    public static void placeMark( Player playerX, Player playerO, Player cpu) {
+    public static void playGame(Player playerX, Player playerO, Player cpu) {
 
         // creates an int keep count to se if it is a tie or not
         int keepCount = 0;
@@ -197,8 +197,8 @@ public class TicTacToe {
 
     /// Makes it so that it is random who will start the game
     public static Player randomStartPlayer (Player playerX, Player playerO) {
-
         Random rand = new Random();
+
         System.out.println(playerX.getPlayerName() + " & " + playerO.getPlayerName() + " you will now be random selected who will start the game ");
         Player currentPlayer;
         Player otherPlayer;
