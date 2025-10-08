@@ -30,7 +30,7 @@ public class TicTacToe {
                 case 1:System.out.println("Enter name for player X");
                     playerX.setPlayerName(InputHandler.getString());
                     // Set cpu's name
-                    playerO.setPlayerName(playerX.getPlayerName() + " EvilTwin");
+                    playerO.setPlayerName(playerX.getPlayerName() + "'s EvilTwin");
                     // Assign the cpu player to playerO
                     cpu = playerO;
                     break;
@@ -71,12 +71,7 @@ public class TicTacToe {
             System.out.println(currentPlayer.getPlayerName() + " Choose a number between 1 and 9");
             System.out.println("Enter 10 to return to the home meny");
 
-            // Sets the char mark to eiter x or o it depends on which player
-            if (currentPlayer.equals(playerX)) {
-                mark = 'X' ;
-            } else if (currentPlayer.equals(playerO)) {
-                mark = 'O' ;
-            }
+            mark = getMark(playerX, playerO, currentPlayer, mark);
 
             int chosenPosition = getChosenPosition(cpu, currentPlayer);
 
@@ -102,6 +97,16 @@ public class TicTacToe {
                 board = CreateBoard.creatingBoard();
             }
         }
+    }
+
+    private static char getMark(Player playerX, Player playerO, Player currentPlayer, char mark) {
+        // Sets the char mark to eiter x or o it depends on which player
+        if (currentPlayer.equals(playerX)) {
+            mark = 'X' ;
+        } else if (currentPlayer.equals(playerO)) {
+            mark = 'O' ;
+        }
+        return mark;
     }
 
     private static int getChosenPosition(Player cpu, Player currentPlayer) {
