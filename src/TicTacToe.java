@@ -98,9 +98,8 @@ public class TicTacToe {
             }
         }
     }
-
+    /// sets the mark to eiter X or O depends on which player's turn it is and returns mark
     private static char getMark(Player playerX, Player playerO, Player currentPlayer, char mark) {
-        // Sets the char mark to eiter x or o it depends on which player
         if (currentPlayer.equals(playerX)) {
             mark = 'X' ;
         } else if (currentPlayer.equals(playerO)) {
@@ -108,10 +107,10 @@ public class TicTacToe {
         }
         return mark;
     }
-
+    /// // Checks if player is a cpu or not and then returns the input from the user or the cpu
     private static int getChosenPosition(Player cpu, Player currentPlayer) {
         int chosenPosition;
-        // Checks if player is a cpu or not
+
         if (currentPlayer == cpu) {
             chosenPosition = Cpu.cpuRandomChoice();
         } else {
@@ -123,11 +122,12 @@ public class TicTacToe {
     /// Starts a new game without returning to the home meny
     public static void newGame(char[][] board, Player playerX, Player playerO, int keepCount) {
         CreateBoard.print(board);
-        System.out.println("New Game, Good Luck!");
-        System.out.println(" ");
         // Announces how many wins each player has
-        System.out.println("Player X : " + playerX.getPlayerName() + " Wins :" + playerX.getPoints());
-        System.out.println("Player O : " + playerO.getPlayerName() + " Wins :" + playerO.getPoints());
+        System.out.println("Player X : " + playerX.getPlayerName() + " Total wins :" + playerX.getPoints());
+        System.out.println("Player O : " + playerO.getPlayerName() + " Total wins :" + playerO.getPoints());
+        System.out.println(" ");
+        System.out.println("New Game, Good Luck!");
+
 
     }
     /// Checks if the input from player is correct so the game can continue or not
@@ -164,10 +164,10 @@ public class TicTacToe {
     /// Checks for winner
     public static boolean checkWinner (char[][] board, Player playerX, Player playerO, int keepCount) {
         // Create a new board containing all possible winning combinations (rows, columns, diagonals)
-        char [][] winnerBoard = CreateBoard.creatingWinBoard(board);
+        char [][] winCombos = CreateBoard.creatingWinCombos(board);
 
         // Loop through each possible winning combination
-        for (char [] combos : winnerBoard) {
+        for (char [] combos : winCombos) {
             // Check if all 3 positions in the combination contain 'X' = Player X wins
             if (combos[0] == 'X' && combos[1] == 'X' && combos[2] == 'X') {
                 announceWinner(playerX);
@@ -179,6 +179,7 @@ public class TicTacToe {
             }
         }
         if (keepCount == 9) {
+            System.out.println(" ");
             System.out.println("No Winner! It's a tie...");
             return true;
         }
@@ -187,6 +188,7 @@ public class TicTacToe {
     }
     /// Announces the winner and adds a point to the winner
     public static void announceWinner (Player player){
+        System.out.println(" ");
         System.out.println("Winner is " + player.getPlayerName() + "!");
         player.setPoints(player.getPoints() + 1);
     }
@@ -195,10 +197,8 @@ public class TicTacToe {
     public static Player randomStartPlayer (Player playerX, Player playerO) {
 
         Random rand = new Random();
-
         Player currentPlayer;
         Player otherPlayer;
-
         // If random is true player X starts
         if(rand.nextBoolean()){
             currentPlayer = playerX;
@@ -208,7 +208,6 @@ public class TicTacToe {
             currentPlayer = playerO;
             otherPlayer = playerX;
         }
-
         return currentPlayer;
     }
 }

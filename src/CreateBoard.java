@@ -11,7 +11,7 @@ public class CreateBoard {
     }
 
     /// Creates the win board so we can check who wins
-    public static char [] [] creatingWinBoard(char [][] board){
+    public static char [] [] creatingWinCombos(char [][] board){
         return new char[][]{
                 //Rows in the board
                 {board[0][0],board[0][1],board[0][2]},

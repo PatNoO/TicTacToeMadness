@@ -8,7 +8,7 @@ public class InputHandler {
     public static String getString(){
 
         while (!sc.hasNextLine()){
-            System.out.println("You did something sketchy... wrong input better luck next time");
+            System.out.println("Wrong input, try again");
             sc.nextLine();
         }
         return sc.nextLine();
@@ -18,7 +18,7 @@ public class InputHandler {
     public static int getInt (){
 
         while (!sc.hasNextInt()){
-            System.out.println("Wrong input dick for brains.. Enter a number");
+            System.out.println("Wrong input, enter a number");
             sc.nextLine();
         }
         int returnValue = sc.nextInt();
