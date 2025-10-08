@@ -57,13 +57,15 @@ public class TicTacToe {
 
         // creates an int keep count to se if it is a tie or not
         int keepCount = 0;
+        // creates a char to set the mark on the board
+        char mark = 0;
         // Creates a new board
         char[][] board = CreateBoard.creatingBoard();
         // choose a random player to start
         Player currentPlayer = randomStartPlayer(playerX, playerO);
 
         System.out.println("Let's play TicTocToe Madness !! ");
-        char mark = 0;
+
 
         // This loop will continue as lon as the player doesn't typ in the number 10 then they will return to the home meny
         while (true) {
@@ -197,6 +199,7 @@ public class TicTacToe {
     public static Player randomStartPlayer (Player playerX, Player playerO) {
 
         Random rand = new Random();
+        System.out.println(playerX.getPlayerName() + " & " + playerO.getPlayerName() + " you will now be random selected who will start the game ");
         Player currentPlayer;
         Player otherPlayer;
         // If random is true player X starts
@@ -208,6 +211,9 @@ public class TicTacToe {
             currentPlayer = playerO;
             otherPlayer = playerX;
         }
+        System.out.println(" ");
+        System.out.println("The player who will start this TicTacToe Madness is " + currentPlayer.getPlayerName());
+        System.out.println(" ");
         return currentPlayer;
     }
 }
