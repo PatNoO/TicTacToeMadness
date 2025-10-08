@@ -5,9 +5,9 @@ public class InputHandler {
     private static Scanner sc = new Scanner(System.in);
 
     /// takes inputs in and String and control the input from the player
-    public static String getString(){
+    public static String getString() {
 
-        while (!sc.hasNextLine()){
+        while (!sc.hasNextLine()) {
             System.out.println("Wrong input, try again");
             sc.nextLine();
         }
@@ -15,9 +15,9 @@ public class InputHandler {
     }
 
     /// takes inputs in an int and control the input from the player
-    public static int getInt (){
+    public static int getInt() {
 
-        while (!sc.hasNextInt()){
+        while (!sc.hasNextInt()) {
             System.out.println("Wrong input, enter a number");
             sc.nextLine();
         }

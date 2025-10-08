@@ -2,19 +2,19 @@ import java.util.Random;
 
 public class TicTacToe {
 
-    public static void Game(){
+    public static void Game() {
         homeMeny();
     }
 
     /// Starts the game with a meny options and then handel Player och Players input and after that starts the real game
     public static void homeMeny() {
         // Infinite loop for the main game and menu – runs until the player chooses to exit
-        while(true){
+        while (true) {
             // Create new Player objects with default names and 0 points
             // Create a computer player
-            Player playerX = new Player("",0);
-            Player playerO = new Player("",0);
-            Player cpu = new Cpu("",0);
+            Player playerX = new Player("", 0);
+            Player playerO = new Player("", 0);
+            Player cpu = new Cpu("", 0);
 
             // Display main menu options
             System.out.println(" ");
@@ -27,7 +27,8 @@ public class TicTacToe {
 
             switch (userChoice) {
                 // Single player mode: ask for player name
-                case 1:System.out.println("Enter name for player X");
+                case 1:
+                    System.out.println("Enter name for player X");
                     playerX.setPlayerName(InputHandler.getString());
                     // Set cpu's name
                     playerO.setPlayerName(playerX.getPlayerName() + "'s EvilTwin");
@@ -35,7 +36,8 @@ public class TicTacToe {
                     cpu = playerO;
                     break;
                 // Two-player mode: ask for both players names
-                case 2:System.out.println("Enter your player names");
+                case 2:
+                    System.out.println("Enter your player names");
                     System.out.println("Player X ");
                     playerX.setPlayerName(InputHandler.getString());
                     System.out.println("Player O ");
@@ -45,10 +47,11 @@ public class TicTacToe {
                 case 3:
                     return;
                 // Handle invalid menu input
-                default:System.out.println("Invalid choice");
+                default:
+                    System.out.println("Invalid choice");
             }
             // Start the game using the configured players
-            playGame(playerX,playerO,cpu);
+            playGame(playerX, playerO, cpu);
         }
     }
 
@@ -100,6 +103,7 @@ public class TicTacToe {
             }
         }
     }
+
     /// sets the mark to eiter X or O depends on which player's turn it is and returns mark
     private static char getMark(Player playerX, Player playerO, Player currentPlayer, char mark) {
         if (currentPlayer.equals(playerX)) {
@@ -109,6 +113,7 @@ public class TicTacToe {
         }
         return mark;
     }
+
     /// // Checks if player is a cpu or not and then returns the input from the user or the cpu
     private static int getChosenPosition(Player cpu, Player currentPlayer) {
         int chosenPosition;
@@ -132,12 +137,13 @@ public class TicTacToe {
 
 
     }
+
     /// Checks if the input from player is correct so the game can continue or not
-    public static boolean handleChosenPosition(char [][] board, int chosenPosition, char mark ){
+    public static boolean handleChosenPosition(char[][] board, int chosenPosition, char mark) {
         // Convert the chosen position (1–9) to a row index (0–2) on the 3x3 board
-        int row = (chosenPosition - 1 ) / 3;
+        int row = (chosenPosition - 1) / 3;
         // Convert the chosen position (1–9) to a column index (0–2) on the 3x3 board
-        int col = (chosenPosition - 1 ) % 3;
+        int col = (chosenPosition - 1) % 3;
 
         // If the player enters a number outside 1-9 (and not 10), show a warning message and return false
         if (chosenPosition < 1 || chosenPosition > 9) {
@@ -164,12 +170,12 @@ public class TicTacToe {
     }
 
     /// Checks for winner
-    public static boolean checkWinner (char[][] board, Player playerX, Player playerO, int keepCount) {
+    public static boolean checkWinner(char[][] board, Player playerX, Player playerO, int keepCount) {
         // Create a new board containing all possible winning combinations (rows, columns, diagonals)
-        char [][] winCombos = CreateBoard.creatingWinCombos(board);
+        char[][] winCombos = CreateBoard.creatingWinCombos(board);
 
         // Loop through each possible winning combination
-        for (char [] combos : winCombos) {
+        for (char[] combos : winCombos) {
             // Check if all 3 positions in the combination contain 'X' = Player X wins
             if (combos[0] == 'X' && combos[1] == 'X' && combos[2] == 'X') {
                 announceWinner(playerX);
@@ -188,22 +194,23 @@ public class TicTacToe {
         // If no winning combination was found, return false
         return false;
     }
+
     /// Announces the winner and adds a point to the winner
-    public static void announceWinner (Player player){
+    public static void announceWinner(Player player) {
         System.out.println(" ");
         System.out.println("Winner is " + player.getPlayerName() + "!");
         player.setPoints(player.getPoints() + 1);
     }
 
     /// Makes it so that it is random who will start the game
-    public static Player randomStartPlayer (Player playerX, Player playerO) {
+    public static Player randomStartPlayer(Player playerX, Player playerO) {
         Random rand = new Random();
 
         System.out.println(playerX.getPlayerName() + " & " + playerO.getPlayerName() + " you will now be random selected who will start the game ");
         Player currentPlayer;
         Player otherPlayer;
         // If random is true player X starts
-        if(rand.nextBoolean()){
+        if (rand.nextBoolean()) {
             currentPlayer = playerX;
             otherPlayer = playerO;
             //If random is false player O starts
