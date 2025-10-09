@@ -17,7 +17,7 @@ public class CheckBoard {
     /// Checks for winner
     public static boolean checkWinner(char[][] board, Player playerX, Player playerO, int keepCount) {
         // Create a new board containing all possible winning combinations (rows, columns, diagonals)
-        char[][] winCombos = CreateBoard.creatingWinCombos(board);
+        char[][] winCombos = CreateBoard.winCombos(board);
 
         // Loop through each possible winning combination
         for (char[] combos : winCombos) {
