@@ -1,7 +1,7 @@
 public class CreateBoard {
 
     /// Creating the original play board
-    public static char[][] creatingBoard() {
+    public static char[][] playingBoard() {
         return new char[][]{
 
                 {' ', ' ', ' '},

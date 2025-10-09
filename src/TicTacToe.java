@@ -55,7 +55,7 @@ public class TicTacToe {
         }
     }
 
-    /// Lets the player place its mark on the board
+    /// Lets the player place its mark on the board and plays the game
     public static void playGame(Player playerX, Player playerO, Player cpu) {
 
         // creates an int keep count to se if it is a tie or not
@@ -63,9 +63,9 @@ public class TicTacToe {
         // creates a char to set the mark on the board
         char mark = 0;
         // Creates a new board
-        char[][] board = CreateBoard.creatingBoard();
+        char[][] board = CreateBoard.playingBoard();
         // choose a random player to start
-        Player currentPlayer = randomStartPlayer(playerX, playerO);
+        Player currentPlayer = Player.randomStartPlayer(playerX, playerO);
 
         System.out.println("Let's play TicTocToe Madness !! ");
 
@@ -96,10 +96,10 @@ public class TicTacToe {
             }
             keepCount++;
             // If the checkWinner method returns true it will start a new game, create a new clean board and set keepCount to 0
-            if (checkWinner(board, playerX, playerO, keepCount) && keepCount <= 9) {
-                newGame(board, playerX, playerO, keepCount);
+            if (CheckBoard.checkWinner(board, playerX, playerO, keepCount) && keepCount <= 9) {
+                CheckBoard.newGame(board, playerX, playerO);
                 keepCount = 0;
-                board = CreateBoard.creatingBoard();
+                board = CreateBoard.playingBoard();
             }
         }
     }
@@ -139,88 +139,88 @@ public class TicTacToe {
             return false;
         }
         // If the chosen position is already taken and it returns false
-        return checkPlaceMark(board, row, col, mark);
+        return CheckBoard.checkPlaceMark(board, row, col, mark);
         //Returns true and the game will continue
 
     }
 
-    /// Checks if the selected box is occupied or not
-    public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
-        // Check if the selected box is already occupied by an X or O
-        if (board[row][col] == 'X' || board[row][col] == 'O') {
-            System.out.println("This box is already occupied, try again");
-            return false;
-            // Place the player's mark (X or O) in the selected box
-        } else {
-            board[row][col] = mark;
-            return true;
-        }
-    }
+//    /// Checks if the selected box is occupied or not
+//    public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
+//        // Check if the selected box is already occupied by an X or O
+//        if (board[row][col] == 'X' || board[row][col] == 'O') {
+//            System.out.println("This box is already occupied, try again");
+//            return false;
+//            // Place the player's mark (X or O) in the selected box
+//        } else {
+//            board[row][col] = mark;
+//            return true;
+//        }
+//    }
+//
+//    /// Checks for winner
+//    public static boolean checkWinner(char[][] board, Player playerX, Player playerO, int keepCount) {
+//        // Create a new board containing all possible winning combinations (rows, columns, diagonals)
+//        char[][] winCombos = CreateBoard.creatingWinCombos(board);
+//
+//        // Loop through each possible winning combination
+//        for (char[] combos : winCombos) {
+//            // Check if all 3 positions in the combination contain 'X' = Player X wins
+//            if (combos[0] == 'X' && combos[1] == 'X' && combos[2] == 'X') {
+//                announceWinner(playerX);
+//                return true;
+//                // Check if all 3 positions in the combination contain 'O' = Player O wins
+//            } else if (combos[0] == 'O' && combos[1] == 'O' && combos[2] == 'O') {
+//                announceWinner(playerO);
+//                return true;
+//            }
+//        }
+//        if (keepCount == 9) {
+//            System.out.println(" ");
+//            System.out.println("No Winner! It's a tie...");
+//            return true;
+//        }
+//        // If no winning combination was found, return false
+//        return false;
+//    }
+//
+//    /// Starts a new game without returning to the home meny
+//    public static void newGame(char[][] board, Player playerX, Player playerO) {
+//        CreateBoard.print(board);
+//        // Announces how many wins each player has
+//        System.out.println("Player X : " + playerX.getPlayerName() + " Total wins :" + playerX.getPoints());
+//        System.out.println("Player O : " + playerO.getPlayerName() + " Total wins :" + playerO.getPoints());
+//        System.out.println(" ");
+//        System.out.println("New Game, Good Luck!");
+//
+//
+//    }
+//
+//    /// Announces the winner and adds a point to the winner
+//    public static void announceWinner(Player player) {
+//        System.out.println(" ");
+//        System.out.println("Winner is " + player.getPlayerName() + "!");
+//        player.setPoints(player.getPoints() + 1);
+//    }
 
-    /// Checks for winner
-    public static boolean checkWinner(char[][] board, Player playerX, Player playerO, int keepCount) {
-        // Create a new board containing all possible winning combinations (rows, columns, diagonals)
-        char[][] winCombos = CreateBoard.creatingWinCombos(board);
-
-        // Loop through each possible winning combination
-        for (char[] combos : winCombos) {
-            // Check if all 3 positions in the combination contain 'X' = Player X wins
-            if (combos[0] == 'X' && combos[1] == 'X' && combos[2] == 'X') {
-                announceWinner(playerX);
-                return true;
-                // Check if all 3 positions in the combination contain 'O' = Player O wins
-            } else if (combos[0] == 'O' && combos[1] == 'O' && combos[2] == 'O') {
-                announceWinner(playerO);
-                return true;
-            }
-        }
-        if (keepCount == 9) {
-            System.out.println(" ");
-            System.out.println("No Winner! It's a tie...");
-            return true;
-        }
-        // If no winning combination was found, return false
-        return false;
-    }
-
-    /// Starts a new game without returning to the home meny
-    public static void newGame(char[][] board, Player playerX, Player playerO, int keepCount) {
-        CreateBoard.print(board);
-        // Announces how many wins each player has
-        System.out.println("Player X : " + playerX.getPlayerName() + " Total wins :" + playerX.getPoints());
-        System.out.println("Player O : " + playerO.getPlayerName() + " Total wins :" + playerO.getPoints());
-        System.out.println(" ");
-        System.out.println("New Game, Good Luck!");
-
-
-    }
-
-    /// Announces the winner and adds a point to the winner
-    public static void announceWinner(Player player) {
-        System.out.println(" ");
-        System.out.println("Winner is " + player.getPlayerName() + "!");
-        player.setPoints(player.getPoints() + 1);
-    }
-
-    /// Makes it so that it is random who will start the game
-    public static Player randomStartPlayer(Player playerX, Player playerO) {
-        Random rand = new Random();
-
-        System.out.println(playerX.getPlayerName() + " & " + playerO.getPlayerName() + " you will now be random selected who will start the game ");
-        Player currentPlayer;
-        Player otherPlayer;
-        // If random is true player X starts
-        if (rand.nextBoolean()) {
-            currentPlayer = playerX;
-            otherPlayer = playerO;
-            //If random is false player O starts
-        } else {
-            currentPlayer = playerO;
-            otherPlayer = playerX;
-        }
-        System.out.println(" ");
-        System.out.println("The player who will start this TicTacToe Madness is " + currentPlayer.getPlayerName());
-        System.out.println(" ");
-        return currentPlayer;
-    }
+//    /// Makes it so that it is random who will start the game
+//    public static Player randomStartPlayer(Player playerX, Player playerO) {
+//        Random rand = new Random();
+//
+//        System.out.println(playerX.getPlayerName() + " & " + playerO.getPlayerName() + " you will now be random selected who will start the game ");
+//        Player currentPlayer;
+//        Player otherPlayer;
+//        // If random is true player X starts
+//        if (rand.nextBoolean()) {
+//            currentPlayer = playerX;
+//            otherPlayer = playerO;
+//            //If random is false player O starts
+//        } else {
+//            currentPlayer = playerO;
+//            otherPlayer = playerX;
+//        }
+//        System.out.println(" ");
+//        System.out.println("The player who will start this TicTacToe Madness is " + currentPlayer.getPlayerName());
+//        System.out.println(" ");
+//        return currentPlayer;
+//    }
 }
