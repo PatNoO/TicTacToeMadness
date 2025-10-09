@@ -40,13 +40,16 @@ public class Player {
     public String getPlayerName() {
         return playerName;
     }
+
     public void setPlayerName(String player1Name) {
         this.playerName = player1Name;
 
     }
+
     public int getPoints() {
         return points;
     }
+
     public void setPoints(int points) {
         this.points = points;
     }
