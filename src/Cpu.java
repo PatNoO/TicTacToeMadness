@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Cpu extends Player {
@@ -9,19 +10,34 @@ public class Cpu extends Player {
         this.difficulty = difficulty;
     }
 
+    /// todo This random doesn't pick position 9 that means the loop never ends if the last box left for the cpu is position 9
+    /// todo mabey it is the same with 1 ? look this up when returns
     /// Creates a cpu random choice between 1 - 9 and then returns chosenPosition if the box is not occupied
     public static int randomMove(char[][] board) {
         Random rand = new Random();
         int chosenPosition;
         // This loop will continue until if statement returns chosenPosition
         while (true) {
-            chosenPosition = rand.nextInt(1, 9);
+            // Picks a random number and needs + 1 to reach the last number
+            chosenPosition = rand.nextInt(0, 9) +1;
 
             int row = (chosenPosition - 1) / 3;
             int col = (chosenPosition - 1) % 3;
             // Checks if the box on the board is occupied or not, if it's not occupied it returns cpu's random chosenPosition
             if (board[row][col] == ' ') {
-                return chosenPosition;
+                //InputHandler.getInt();
+                ArrayList<Integer> ListOfAllChoices = new ArrayList<>();
+                ListOfAllChoices.add(chosenPosition);
+//                return chosenPosition;
+                for (int rndNr : ListOfAllChoices) {
+                    System.out.println(rndNr);
+                    if (ListOfAllChoices.contains(1)) {
+                        System.out.println("Here is nr " + rndNr);
+                    }else if (ListOfAllChoices.contains(9)) {
+                        System.out.println("Here is nr " + rndNr);
+                    }
+                }
+
             }
         }
     }
