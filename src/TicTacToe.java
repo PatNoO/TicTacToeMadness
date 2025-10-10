@@ -141,7 +141,7 @@ public class TicTacToe {
     private static int getChosenPosition(char[][] board, Player currentPlayer) {
 
         if (currentPlayer instanceof Cpu) {
-            Cpu.makeMove(board, currentPlayer);
+            return Cpu.makeMove(board, currentPlayer);
         }
 //        if (currentPlayer == cpu) {
 //            chosenPosition = Cpu.makeMove(board, cpu);

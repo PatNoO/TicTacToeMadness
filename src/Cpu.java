@@ -20,7 +20,7 @@ public class Cpu extends Player {
             int row = (chosenPosition - 1) / 3;
             int col = (chosenPosition - 1) % 3;
             // Checks if the box on the board is occupied or not, if it's not occupied it returns cpu's random chosenPosition
-            if (board[row][col] != 'X' || board[row][col] != 'O') {
+            if (board[row][col] == ' ') {
                 return chosenPosition;
             }
         }
@@ -57,7 +57,7 @@ public class Cpu extends Player {
     }
 
     /// Simulates a real play move to se if the move can lead to a win if nor return 13 ( 13 is just a random nr)
-    /// /// Simulates a real play move to se if the move can lead to a block the player from a win if nor return 13 ( 13 is just a random nr)
+    /// Simulates a real play move to se if the move can lead to a block the player from a win if nor return 13 ( 13 is just a random nr)
     public static int hardDifficultMove(char[][] board) {
 
         // Creates an int winMove to return as chosenPosition if the simulated move lead to a win
@@ -84,7 +84,7 @@ public class Cpu extends Player {
             int col = (i - 1) % 3;
             // Checks if the boards box is not occupied and if so it puts a mark in that box
             // puts a temporary mark
-            if (board[row][col] != 'X' && board[row][col] != 'O') {
+            if (board[row][col] == ' ') {
                 board[row][col] = mark;
 
                 // If that move gives a win then it returns that choice

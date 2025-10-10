@@ -4,7 +4,7 @@ public class CheckBoard {
     /// Checks if the selected box is occupied or not
     public static boolean checkPlaceMark(char[][] board, int row, int col, char mark) {
         // Check if the selected box is already occupied by an X or O
-        if (board[row][col] == 'X' || board[row][col] == 'O') {
+        if (board[row][col] != ' ') {
             System.out.println("This box is already occupied, try again");
             return false;
             // Place the player's mark (X or O) in the selected box
