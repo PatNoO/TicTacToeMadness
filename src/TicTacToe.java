@@ -12,7 +12,7 @@ public class TicTacToe {
             // Create a computer player
             Player playerX = new Player("", 0);
             Player playerO = new Player("", 0);
-            Player cpu = new Cpu("", 0, "");
+//            Player cpu = new Cpu("", 0, "");
 
             // Display main menu options
             System.out.println(" ");
@@ -29,11 +29,10 @@ public class TicTacToe {
                     System.out.println("Enter name for player X");
                     playerX.setPlayerName(InputHandler.getString());
                     // Set cpu's name
-                    playerO.setPlayerName(playerX.getPlayerName() + "'s EvilTwin");
+                    playerO = new Cpu(playerX.getPlayerName() + "'s EvilTwin", 0, "");
                     // Assign the cpu player to playerO
-                    System.out.println("Choose a difficulty");
-                    
-                    cpu = playerO;
+//                    cpu = playerO;
+                    choseDifficulty(playerO);
                     break;
                 // Two-player mode: ask for both players names
                 case 2:
@@ -51,12 +50,12 @@ public class TicTacToe {
                     System.out.println("Invalid choice");
             }
             // Start the game using the configured players
-            playGame(playerX, playerO, cpu);
+            playGame(playerX, playerO);
         }
     }
 
     /// Lets the player place its mark on the board and plays the game
-    public static void playGame(Player playerX, Player playerO, Player cpu) {
+    public static void playGame(Player playerX, Player playerO) {
 
         // creates an int keep count to se if it is a tie or not
         int keepCount = 0;
@@ -78,7 +77,7 @@ public class TicTacToe {
 
             mark = getMark(playerX, playerO, currentPlayer, mark);
 
-            int chosenPosition = getChosenPosition(board, cpu, currentPlayer);
+            int chosenPosition = getChosenPosition(board, currentPlayer);
 
             // If the player enters the number 10 it will stop the current game reset and return to the home meny
             if (chosenPosition == 10) {
@@ -114,16 +113,42 @@ public class TicTacToe {
         return mark;
     }
 
-    /// // Checks if player is a cpu or not and then returns the input from the user or the cpu
-    private static int getChosenPosition(char[][] board, Player cpu, Player currentPlayer) {
-        int chosenPosition;
+    public static void choseDifficulty(Player cpu) {
 
-        if (currentPlayer == cpu) {
-            chosenPosition = Cpu.cpuRandomChoice(board);
+        System.out.println("Choose a difficulty type");
+        System.out.println("Easy - Medium - Hard");
+        String difficulty = InputHandler.getInputDifficulty().toLowerCase();
+
+        if (difficulty.equals("easy") && cpu instanceof Cpu) {
+            ((Cpu) cpu).setDifficulty("easy");
+            System.out.println("your choice is " + ((Cpu) cpu).getDifficulty());
+
+        } else if (difficulty.equals("medium") && cpu instanceof Cpu) {
+            ((Cpu) cpu).setDifficulty("medium");
+            System.out.println("your choice is " + ((Cpu) cpu).getDifficulty());
+
+        } else if (difficulty.equals("hard") && cpu instanceof Cpu) {
+            ((Cpu) cpu).setDifficulty("hard");
+            System.out.println("your choice is " + ((Cpu) cpu).getDifficulty());
         } else {
-            chosenPosition = InputHandler.getInt();
+            System.out.println("Something is wrong");
         }
-        return chosenPosition;
+
+    }
+
+
+    /// // Checks if player is a cpu or not and then returns the input from the user or the cpu
+    private static int getChosenPosition(char[][] board, Player currentPlayer) {
+
+        if (currentPlayer instanceof Cpu) {
+            Cpu.makeMove(board, currentPlayer);
+        }
+//        if (currentPlayer == cpu) {
+//            chosenPosition = Cpu.makeMove(board, cpu);
+//        } else {
+//            chosenPosition = InputHandler.getInt();
+//        }
+        return InputHandler.getInt();
     }
 
     /// Checks if the input from player is correct so the game can continue or not

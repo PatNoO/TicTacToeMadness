@@ -7,11 +7,11 @@ public class Player {
     // Stores the player's number of wins
     private int points;
 
+
     // Constructor to initialize a player with a name and initial points
     public Player(String playerName, int points) {
         this.playerName = playerName;
         this.points = points;
-
     }
 
     /// Makes it so that it is random who will start the game

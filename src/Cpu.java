@@ -10,7 +10,7 @@ public class Cpu extends Player {
     }
 
     /// Creates a cpu random choice between 1 - 9 and then returns chosenPosition if the box is not occupied
-    public static int cpuRandomChoice(char[][] board) {
+    public static int randomMove(char[][] board) {
         Random rand = new Random();
         int chosenPosition;
         // This loop will continue until if statement returns chosenPosition
@@ -26,23 +26,39 @@ public class Cpu extends Player {
         }
     }
 
-    public static int makeMove(char[][] board, String difficulty) {
+    public static int makeMove(char[][] board, Player cpu) {
+        int chosenPosition;
 
+        if (cpu instanceof Cpu) {
+            if (((Cpu) cpu).getDifficulty().equals("easy")) {
+                chosenPosition = randomMove(board);
+                return chosenPosition;
+            } else if (((Cpu) cpu).getDifficulty().equals("medium")) {
+                chosenPosition = mediumDifficultMove(board);
+                return chosenPosition;
+            } else if (((Cpu) cpu).getDifficulty().equals("hard")) {
+                chosenPosition = hardDifficultMove(board);
+                return chosenPosition;
+            }
+        }
+
+        return randomMove(board);
     }
 
     /// If the Difficulty is set to medium cpu will check if the next move can be a win move otherwise it returns a random choice
-    public static int mediumDifficultMove(char[][] board ){
+    public static int mediumDifficultMove(char[][] board) {
         // Creates an int winMove to return as chosenPosition if the move simulated move lead to a win
         int winMove = checkPossibleWinMove(board, 'O');
         if (winMove != 13) {
             return winMove;
         }
         // If the simulated move didn't lead to a win it returns a random chosenPosition
-        return cpuRandomChoice(board);
+        return randomMove(board);
     }
+
     /// Simulates a real play move to se if the move can lead to a win if nor return 13 ( 13 is just a random nr)
     /// /// Simulates a real play move to se if the move can lead to a block the player from a win if nor return 13 ( 13 is just a random nr)
-    public static int HardDifficultMove(char[][] board) {
+    public static int hardDifficultMove(char[][] board) {
 
         // Creates an int winMove to return as chosenPosition if the simulated move lead to a win
         int winMove = checkPossibleWinMove(board, 'O');
@@ -56,7 +72,7 @@ public class Cpu extends Player {
             return blockMove;
         }
         // If the simulated move didn't lead to a win it returns a random chosenPosition
-        return cpuRandomChoice(board);
+        return randomMove(board);
 
     }
 
@@ -96,5 +112,12 @@ public class Cpu extends Player {
         }
         // If the mark set didn't lead to a win then return false
         return false;
+    }
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
     }
 }
