@@ -32,7 +32,7 @@ public class TicTacToe {
                     playerO = new Cpu(playerX.getPlayerName() + "'s EvilTwin", 0, "");
                     // Assign the cpu player to playerO
 //                    cpu = playerO;
-                    choseDifficulty(playerO);
+                    chooseDifficulty(playerO);
                     break;
                 // Two-player mode: ask for both players names
                 case 2:
@@ -113,26 +113,35 @@ public class TicTacToe {
         return mark;
     }
 
-    public static void choseDifficulty(Player cpu) {
+    /// Asks the Player which difficulty it wants to have then sets the difficulty level in Cpu Class
+    public static void chooseDifficulty(Player cpu) {
 
         System.out.println("Choose a difficulty type");
         System.out.println("Easy - Medium - Hard");
+        // Get Player input and convert it to lowercase for easier comparison
         String difficulty = InputHandler.getInputDifficulty().toLowerCase();
-
-        if (difficulty.equals("easy") && cpu instanceof Cpu) {
-            ((Cpu) cpu).setDifficulty("easy");
-            System.out.println("your choice is " + ((Cpu) cpu).getDifficulty());
-
-        } else if (difficulty.equals("medium") && cpu instanceof Cpu) {
-            ((Cpu) cpu).setDifficulty("medium");
-            System.out.println("your choice is " + ((Cpu) cpu).getDifficulty());
-
-        } else if (difficulty.equals("hard") && cpu instanceof Cpu) {
-            ((Cpu) cpu).setDifficulty("hard");
-            System.out.println("your choice is " + ((Cpu) cpu).getDifficulty());
-        } else {
-            System.out.println("Something is wrong");
+        // Checks if the Player is an instance of Cpu
+        if (cpu instanceof Cpu cpuPlayer) {
+            // Switch expression to handle different difficulty inputs
+            // And set the difficulty Players choice
+            switch (difficulty) {
+                case "easy" -> {
+                    cpuPlayer.setDifficulty("Easy");
+                    System.out.println("your choice is " + cpuPlayer.getDifficulty());
+                }
+                case "medium" -> {
+                    cpuPlayer.setDifficulty("medium");
+                    System.out.println("your choice is " + cpuPlayer.getDifficulty());
+                }
+                case "hard" -> {
+                    cpuPlayer.setDifficulty("hard");
+                    System.out.println("your choice is " + cpuPlayer.getDifficulty());
+                }
+                // Handle invalid difficulty input
+                default -> System.out.println("Error, something is wrong");
+            }
         }
+
 
     }
 

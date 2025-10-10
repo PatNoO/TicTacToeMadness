@@ -2,7 +2,7 @@ import java.util.Random;
 
 public class Cpu extends Player {
 
-    private String difficulty ;
+    private String difficulty;
 
     public Cpu(String playerName, int points, String difficulty) {
         super(playerName, points);
@@ -26,22 +26,29 @@ public class Cpu extends Player {
         }
     }
 
+    /// Chooses which move the CPU makes depending on the difficulty the player selected
     public static int makeMove(char[][] board, Player cpu) {
-        int chosenPosition;
 
+        int chosenPosition;
+        // Check if the player is an instance of Cpu
         if (cpu instanceof Cpu) {
-            if (((Cpu) cpu).getDifficulty().equals("easy")) {
-                chosenPosition = randomMove(board);
-                return chosenPosition;
-            } else if (((Cpu) cpu).getDifficulty().equals("medium")) {
-                chosenPosition = mediumDifficultMove(board);
-                return chosenPosition;
-            } else if (((Cpu) cpu).getDifficulty().equals("hard")) {
-                chosenPosition = hardDifficultMove(board);
-                return chosenPosition;
+            // Use a switch expression to choose the move logic based on difficulty
+            switch (((Cpu) cpu).getDifficulty()) {
+                case "easy" -> {
+                    chosenPosition = randomMove(board);
+                    return chosenPosition;
+                }
+                case "medium" -> {
+                    chosenPosition = mediumDifficultMove(board);
+                    return chosenPosition;
+                }
+                case "hard" -> {
+                    chosenPosition = hardDifficultMove(board);
+                    return chosenPosition;
+                }
             }
         }
-
+        // failsafe : If not a Cpu or if difficulty is not working, make a random move
         return randomMove(board);
     }
 
@@ -113,6 +120,7 @@ public class Cpu extends Player {
         // If the mark set didn't lead to a win then return false
         return false;
     }
+
     public String getDifficulty() {
         return difficulty;
     }
