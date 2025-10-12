@@ -18,6 +18,7 @@ public class TicTacToe {
             System.out.println("Welcome to TicTacToe Madness");
             System.out.println("Press 1 : to play against computer");
             System.out.println("Press 2 : to play 1 vs 1 ");
+            System.out.println("Press 4 : to view the high score list");
             System.out.println("Press 3 : to exit the game");
             // Get the user's menu selection
             int userChoice = InputHandler.getInt();
@@ -29,7 +30,6 @@ public class TicTacToe {
                     playerX.setPlayerName(InputHandler.getString());
                     // Assign playerO to new cpu and set cpu name
                     playerO = new Cpu(playerX.getPlayerName() + "'s EvilTwin", 0, "");
-                    // Assign the cpu player to playerO
                     chooseDifficulty(playerO);
                     break;
                 // Two-player mode: ask for both players names
@@ -44,6 +44,10 @@ public class TicTacToe {
                 case 3:
                     return;
                 // Handle invalid menu input
+
+                case 4:
+                    ListNameAndPoints.printList();
+                    continue;
                 default:
                     System.out.println("Invalid choice");
             }
@@ -79,6 +83,8 @@ public class TicTacToe {
 
             // If the player enters the number 10 it will stop the current game reset and return to the home meny
             if (chosenPosition == 10) {
+                ListNameAndPoints.players.add(playerX);
+                ListNameAndPoints.players.add(playerO);
                 return;
             }
             // If it returns false it will skip the rest of the loop and then go back to the beginning of the loop
@@ -124,7 +130,7 @@ public class TicTacToe {
             // And set the difficulty Players choice
             switch (difficulty) {
                 case "easy" -> {
-                    cpuPlayer.setDifficulty("Easy");
+                    cpuPlayer.setDifficulty("easy");
                     System.out.println("your choice is " + cpuPlayer.getDifficulty());
                 }
                 case "medium" -> {
@@ -139,8 +145,6 @@ public class TicTacToe {
                 default -> System.out.println("Error, something is wrong");
             }
         }
-
-
     }
 
     /// // Checks if player is a cpu or not and then returns the input from the user or the cpu

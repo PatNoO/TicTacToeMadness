@@ -48,8 +48,6 @@ public class CheckBoard {
         System.out.println("Player O : " + playerO.getPlayerName() + " Total wins :" + playerO.getPoints());
         System.out.println(" ");
         System.out.println("New Game, Good Luck!");
-
-
     }
 
     /// Announces the winner and adds a point to the winner
