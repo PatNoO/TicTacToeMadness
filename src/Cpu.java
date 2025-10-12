@@ -35,15 +35,15 @@ public class Cpu extends Player {
         if (cpu instanceof Cpu) {
             // Use a switch expression to choose the move logic based on difficulty
             switch (((Cpu) cpu).getDifficulty()) {
-                case "easy" -> {
+                case "EASY" -> {
                     chosenPosition = randomMove(board);
                     return chosenPosition;
                 }
-                case "medium" -> {
+                case "MEDIUM" -> {
                     chosenPosition = mediumDifficultMove(board);
                     return chosenPosition;
                 }
-                case "hard" -> {
+                case "HARD" -> {
                     chosenPosition = hardDifficultMove(board);
                     return chosenPosition;
                 }

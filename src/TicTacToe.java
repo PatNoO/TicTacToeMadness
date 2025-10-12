@@ -36,15 +36,17 @@ public class TicTacToe {
                     ListOfPlayers.checkListAndSetName(playerX);
                     ListOfPlayers.checkListAndSetName(playerO);
                     break;
-                // Exit the game
+                // Prints out list of players
                 case 3:
                     ListOfPlayers.printList();
                     continue;
-                    // Handle invalid menu input
+                    // Exit the game
                 case 4:
                     return;
+                // Handle invalid menu input and then go back to the beginning of the loop
                 default:
                     System.out.println("Invalid choice");
+                    continue;
             }
             // Start the game using the configured players
             playGame(playerX, playerO);
@@ -136,7 +138,10 @@ public class TicTacToe {
                     System.out.println("Your choice is " + cpuPlayer.getDifficulty());
                 }
                 // Handle invalid difficulty input
-                default -> System.out.println("Error, something went wrong");
+                default -> {
+                    System.out.println("Error, something went wrong");
+                    homeMeny();
+                }
             }
         }
     }
