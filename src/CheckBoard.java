@@ -44,8 +44,8 @@ public class CheckBoard {
     public static void newGame(char[][] board, Player playerX, Player playerO) {
         CreateBoard.print(board);
         // Announces how many wins each player has
-        System.out.println("Player X : " + playerX.getPlayerName() + " Total wins :" + playerX.getPoints());
-        System.out.println("Player O : " + playerO.getPlayerName() + " Total wins :" + playerO.getPoints());
+        System.out.println(playerX.getPlayerName() + " Total wins : " + playerX.getPoints());
+        System.out.println(playerO.getPlayerName() + " Total wins : " + playerO.getPoints());
         System.out.println(" ");
         System.out.println("New Game, Good Luck!");
     }

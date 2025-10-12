@@ -4,6 +4,7 @@ public class InputHandler {
 
     private static Scanner sc = new Scanner(System.in);
 
+    /// Method only to handle difficulty inputs
     public static String getInputDifficulty() {
 
         String difficulty = sc.nextLine().toUpperCase();

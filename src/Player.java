@@ -36,7 +36,6 @@ public class Player {
         return currentPlayer;
     }
 
-
     public String getPlayerName() {
         return playerName;
     }

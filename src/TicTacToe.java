@@ -41,7 +41,6 @@ public class TicTacToe {
                     ListOfPlayers.printList();
                     continue;
                     // Handle invalid menu input
-
                 case 4:
                     return;
                 default:
@@ -126,18 +125,18 @@ public class TicTacToe {
             switch (difficulty) {
                 case "EASY" -> {
                     cpuPlayer.setDifficulty("EASY");
-                    System.out.println("your choice is " + cpuPlayer.getDifficulty());
+                    System.out.println("Your choice is " + cpuPlayer.getDifficulty());
                 }
                 case "MEDIUM" -> {
                     cpuPlayer.setDifficulty("MEDIUM");
-                    System.out.println("your choice is " + cpuPlayer.getDifficulty());
+                    System.out.println("Your choice is " + cpuPlayer.getDifficulty());
                 }
                 case "HARD" -> {
                     cpuPlayer.setDifficulty("HARD");
-                    System.out.println("your choice is " + cpuPlayer.getDifficulty());
+                    System.out.println("Your choice is " + cpuPlayer.getDifficulty());
                 }
                 // Handle invalid difficulty input
-                default -> System.out.println("Error, something is wrong");
+                default -> System.out.println("Error, something went wrong");
             }
         }
     }
@@ -166,6 +165,5 @@ public class TicTacToe {
         // If the chosen position is already taken and it returns false
         return CheckBoard.checkPlaceMark(board, row, col, mark);
         //Returns true and the game will continue
-
     }
 }
