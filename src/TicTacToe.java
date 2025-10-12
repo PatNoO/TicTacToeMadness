@@ -26,23 +26,19 @@ public class TicTacToe {
             switch (userChoice) {
                 // Single player mode: ask for player name
                 case 1:
-                    System.out.println("Enter name for player X");
-                    playerX.setPlayerName(InputHandler.getString());
+                    ListOfPlayers.checkListAndSetName(playerX);
                     // Assign playerO to new cpu and set cpu name
                     playerO = new Cpu(playerX.getPlayerName() + "'s EvilTwin", 0, "");
                     chooseDifficulty(playerO);
                     break;
                 // Two-player mode: ask for both players names
                 case 2:
-                    System.out.println("Enter your player names");
-                    System.out.println("Player X ");
-                    playerX.setPlayerName(InputHandler.getString());
-                    System.out.println("Player O ");
-                    playerO.setPlayerName(InputHandler.getString());
+                    ListOfPlayers.checkListAndSetName(playerX);
+                    ListOfPlayers.checkListAndSetName(playerO);
                     break;
                 // Exit the game
                 case 3:
-                    ListNameAndPoints.printList();
+                    ListOfPlayers.printList();
                     continue;
                     // Handle invalid menu input
 
@@ -70,7 +66,6 @@ public class TicTacToe {
 
         System.out.println("Let's play TicTocToe Madness !! ");
 
-
         // This loop will continue as lon as the player doesn't typ in the number 10 then they will return to the home meny
         while (true) {
             CreateBoard.print(board);
@@ -83,8 +78,8 @@ public class TicTacToe {
 
             // If the player enters the number 10 it will stop the current game reset and return to the home meny
             if (chosenPosition == 10) {
-                ListNameAndPoints.players.add(playerX);
-                ListNameAndPoints.players.add(playerO);
+                ListOfPlayers.players.add(playerX);
+                ListOfPlayers.players.add(playerO);
                 return;
             }
             // If it returns false it will skip the rest of the loop and then go back to the beginning of the loop
@@ -121,24 +116,24 @@ public class TicTacToe {
     public static void chooseDifficulty(Player cpu) {
 
         System.out.println("Choose a difficulty type");
-        System.out.println("Easy - Medium - Hard");
+        System.out.println("EASY - MEDIUM - HARD");
         // Get Player input and convert it to lowercase for easier comparison
-        String difficulty = InputHandler.getInputDifficulty().toLowerCase();
+        String difficulty = InputHandler.getInputDifficulty().toUpperCase();
         // Checks if the Player is an instance of Cpu
         if (cpu instanceof Cpu cpuPlayer) {
             // Switch expression to handle different difficulty inputs
             // And set the difficulty Players choice
             switch (difficulty) {
-                case "easy" -> {
-                    cpuPlayer.setDifficulty("easy");
+                case "EASY" -> {
+                    cpuPlayer.setDifficulty("EASY");
                     System.out.println("your choice is " + cpuPlayer.getDifficulty());
                 }
-                case "medium" -> {
-                    cpuPlayer.setDifficulty("medium");
+                case "MEDIUM" -> {
+                    cpuPlayer.setDifficulty("MEDIUM");
                     System.out.println("your choice is " + cpuPlayer.getDifficulty());
                 }
-                case "hard" -> {
-                    cpuPlayer.setDifficulty("hard");
+                case "HARD" -> {
+                    cpuPlayer.setDifficulty("HARD");
                     System.out.println("your choice is " + cpuPlayer.getDifficulty());
                 }
                 // Handle invalid difficulty input

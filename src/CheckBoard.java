@@ -51,9 +51,9 @@ public class CheckBoard {
     }
 
     /// Announces the winner and adds a point to the winner
-    public static void announceWinner(Player player) {
+    public static void announceWinner(Player p) {
         System.out.println(" ");
-        System.out.println("Winner is " + player.getPlayerName() + "!");
-        player.setPoints(player.getPoints() + 1);
+        System.out.println("Winner is " + p.getPlayerName() + "!");
+        p.setPoints(p.getPoints() + 1);
     }
 }

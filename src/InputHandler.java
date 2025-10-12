@@ -6,11 +6,11 @@ public class InputHandler {
 
     public static String getInputDifficulty() {
 
-        String difficulty = sc.nextLine().toLowerCase();
+        String difficulty = sc.nextLine().toUpperCase();
 
-        while (!difficulty.equals("easy") && !difficulty.equals("medium") && !difficulty.equals("hard")) {
+        while (!difficulty.equals("EASY") && !difficulty.equals("MEDIUM") && !difficulty.equals("HARD")) {
             System.out.println("Wrong input, try again");
-            difficulty = sc.nextLine().toLowerCase();
+            difficulty = sc.nextLine().toUpperCase();
         }
         return difficulty;
     }
