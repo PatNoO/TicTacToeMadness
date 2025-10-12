@@ -18,8 +18,8 @@ public class TicTacToe {
             System.out.println("Welcome to TicTacToe Madness");
             System.out.println("Press 1 : to play against computer");
             System.out.println("Press 2 : to play 1 vs 1 ");
-            System.out.println("Press 4 : to view the high score list");
-            System.out.println("Press 3 : to exit the game");
+            System.out.println("Press 3 : to view the high score list");
+            System.out.println("Press 4 : to exit the game");
             // Get the user's menu selection
             int userChoice = InputHandler.getInt();
 
@@ -42,12 +42,12 @@ public class TicTacToe {
                     break;
                 // Exit the game
                 case 3:
-                    return;
-                // Handle invalid menu input
-
-                case 4:
                     ListNameAndPoints.printList();
                     continue;
+                    // Handle invalid menu input
+
+                case 4:
+                    return;
                 default:
                     System.out.println("Invalid choice");
             }

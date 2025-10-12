@@ -17,7 +17,8 @@ public class Player {
     public static Player randomStartPlayer(Player playerX, Player playerO) {
         Random rand = new Random();
 
-        System.out.println(playerX.getPlayerName() + " & " + playerO.getPlayerName() + " you will now be random selected who will start the game ");
+        System.out.println(" ");
+        System.out.println(playerX.getPlayerName() + " & " + playerO.getPlayerName() + " you will now be randomly selected... ");
         Player currentPlayer;
         Player otherPlayer;
         // If random is true player X starts
