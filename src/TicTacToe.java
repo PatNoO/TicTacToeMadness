@@ -12,7 +12,6 @@ public class TicTacToe {
             // Create a computer player
             Player playerX = new Player("", 0);
             Player playerO = new Player("", 0);
-//            Player cpu = new Cpu("", 0, "");
 
             // Display main menu options
             System.out.println(" ");
@@ -28,10 +27,9 @@ public class TicTacToe {
                 case 1:
                     System.out.println("Enter name for player X");
                     playerX.setPlayerName(InputHandler.getString());
-                    // Set cpu's name
+                    // Assign playerO to new cpu and set cpu name
                     playerO = new Cpu(playerX.getPlayerName() + "'s EvilTwin", 0, "");
                     // Assign the cpu player to playerO
-//                    cpu = playerO;
                     chooseDifficulty(playerO);
                     break;
                 // Two-player mode: ask for both players names
@@ -145,18 +143,12 @@ public class TicTacToe {
 
     }
 
-
     /// // Checks if player is a cpu or not and then returns the input from the user or the cpu
     private static int getChosenPosition(char[][] board, Player currentPlayer) {
 
         if (currentPlayer instanceof Cpu) {
             return Cpu.makeMove(board, currentPlayer);
         }
-//        if (currentPlayer == cpu) {
-//            chosenPosition = Cpu.makeMove(board, cpu);
-//        } else {
-//            chosenPosition = InputHandler.getInt();
-//        }
         return InputHandler.getInt();
     }
 
